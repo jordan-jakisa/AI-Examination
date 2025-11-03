@@ -221,7 +221,7 @@ function ChatInterface({
               </div>
               <p className="text-xl font-bold text-gray-800 mb-4">Welcome to your oral exam</p>
               <p className="text-sm text-gray-600 leading-relaxed">
-                Click the microphone button to start the exam.
+                Click the start exam button to start the exam.
                 The examiner will read each question aloud.
               </p>
             </div>
