@@ -52,18 +52,6 @@ function ChatInterface({
   const containerRef = useRef<HTMLDivElement>(null)
 
   /**
-   * Auto-scroll to bottom when new messages are added
-   */
-  useEffect(() => {
-    if (messagesEndRef.current) {
-      messagesEndRef.current.scrollIntoView({ 
-        behavior: 'smooth', 
-        block: 'end' 
-      })
-    }
-  }, [messages])
-
-  /**
    * Format timestamp for display
    */
   const formatTime = (timestamp: Date): string => {

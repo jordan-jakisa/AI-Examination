@@ -818,23 +818,28 @@ function ExamPage() {
           
           {/* Left Column - Conversation & Voice Interface */}
           <div className="space-y-6">
-            {/* Exam Conversation */}
-            <div className="bg-white/80 backdrop-blur-sm border border-white/20 rounded-2xl shadow-2xl hover:bg-white/90 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-3xl">
-              <ChatInterface
-                messages={chatMessages}
-                className="h-96 p-0"
-              />
-            </div>
-
             {/* Answer Input - Voice or Text */}
             <div className="bg-white/80 backdrop-blur-sm border border-white/20 rounded-2xl shadow-2xl p-8 hover:bg-white/90 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-3xl">
-              <div className="flex items-center justify-between mb-4">
+              {/* Current Question Display */}
+              {currentQuestionText && examState.status !== 'completed' && (
+                <div className="mt-6 p-6 bg-blue-50/80 backdrop-blur-sm border border-blue-200/50 rounded-2xl shadow-lg">
+                  <h4 className="font-semibold text-blue-900 mb-3 flex items-center">
+                    <span className="mr-2">💭</span>
+                    Current Question:
+                  </h4>
+                  <p className="text-blue-800 leading-relaxed">
+                    {currentQuestionText}
+                  </p>
+                </div>
+              )}
+              
+              <div className="flex items-center justify-between mt-4">
                 <h3 className="text-lg font-semibold text-gray-900">
                   Your Answer
                 </h3>
                 
                 {/* Input Mode Toggle */}
-                <div className="flex items-center space-x-2 bg-gray-100/60 backdrop-blur-sm rounded-xl p-1 border border-white/30 shadow-lg">
+                <div className="flex items-center space-x-2 bg-gray-100/60 backdrop-blur-sm rounded-xl p-1 border border-white/30 shadow-lg mb-4">
                   <button
                     onClick={() => setInputMode('voice')}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${
@@ -923,19 +928,14 @@ function ExamPage() {
                   </div>
                 </div>
               )}
-              
-              {/* Current Question Display */}
-              {currentQuestionText && examState.status !== 'completed' && (
-                <div className="mt-6 p-6 bg-blue-50/80 backdrop-blur-sm border border-blue-200/50 rounded-2xl shadow-lg">
-                  <h4 className="font-semibold text-blue-900 mb-3 flex items-center">
-                    <span className="mr-2">💭</span>
-                    Current Question:
-                  </h4>
-                  <p className="text-blue-800 leading-relaxed">
-                    {currentQuestionText}
-                  </p>
-                </div>
-              )}
+            </div>
+
+            {/* Exam Conversation */}
+            <div className="bg-white/80 backdrop-blur-sm border border-white/20 rounded-2xl shadow-2xl hover:bg-white/90 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-3xl">
+              <ChatInterface
+                messages={chatMessages}
+                className="h-96 p-0"
+              />
             </div>
           </div>
 
@@ -1056,6 +1056,7 @@ function ExamPage() {
               </ul>
             </div>
           </div>
+
         </div>
       </div>
 
